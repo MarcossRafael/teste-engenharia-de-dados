@@ -1,0 +1,168 @@
+{
+  "eventos_na_origem": 474,
+  "linhas_no_destino": 137,
+  "pedidos_na_origem": 150,
+  "pedidos_no_destino": 133,
+  "pedidos_na_uniao": 150,
+  "fechamento_por_situacao": {
+    "AMBIGUO": 3,
+    "DIVERGENTE": 27,
+    "OK": 105,
+    "OK_DIFERENCA_DE_CENTAVO": 3,
+    "OK_EXCLUIDO_E_AUSENTE": 12
+  },
+  "pedidos_divergentes": 27,
+  "linhas_no_relatorio": 28,
+  "divergencias_por_tipo": {
+    "AUSENTE_NO_DESTINO": 5,
+    "CLIENTE_DIVERGENTE": 3,
+    "DUPLICADO_NO_DESTINO": 4,
+    "EXCLUIDO_MAS_PRESENTE_NO_DESTINO": 5,
+    "STATUS_DIVERGENTE": 4,
+    "VALOR_DIVERGENTE": 7
+  },
+  "pedidos_por_tipo": {
+    "AUSENTE_NO_DESTINO": 5,
+    "CLIENTE_DIVERGENTE": 3,
+    "DUPLICADO_NO_DESTINO": 4,
+    "EXCLUIDO_MAS_PRESENTE_NO_DESTINO": 5,
+    "STATUS_DIVERGENTE": 4,
+    "VALOR_DIVERGENTE": 7
+  },
+  "divergencias_por_confianca": {
+    "ALTA": 28
+  },
+  "divergencias_por_causa": {
+    "DESTINO_PAROU_EM_EVENTO_ANTERIOR": 7,
+    "EVENTO_NAO_APLICADO": 5,
+    "EXCLUSAO_NAO_PROPAGADA": 5,
+    "INDETERMINADA": 4,
+    "LINHAS_CONFLITANTES_PARA_O_MESMO_PEDIDO": 3,
+    "LINHA_GRAVADA_EM_DUPLICIDADE": 1,
+    "VALOR_NAO_INFORMADO_GRAVADO_COMO_ZERO": 3
+  },
+  "regras_de_normalizacao_e_tratamento": {
+    "origem_status_com_caixa_ou_espaco": 0,
+    "origem_valor_vazio": 3,
+    "destino_status_com_caixa_ou_espaco": 18,
+    "destino_datas_sem_fuso_tratadas_como_utc": 137,
+    "destino_valor_vazio": 0,
+    "origem_eventos_duplicados_removidos": 5,
+    "pedidos_com_captura_tardia_sem_insert": 4,
+    "pedidos_recriados_apos_exclusao": 3,
+    "pedidos_com_troca_de_cliente_no_historico": 4,
+    "pedidos_com_empate_no_ultimo_evento": 3
+  },
+  "empates_no_ultimo_evento": {
+    "10054": {
+      "candidatos_origem": [
+        "PAGO | 4096.05 | cliente 527",
+        "ENVIADO | 3792.64 | cliente 527"
+      ],
+      "destino": [
+        "PAGO | 4096.05 | cliente 527"
+      ]
+    },
+    "10105": {
+      "candidatos_origem": [
+        "ENVIADO | 6615.23 | cliente 514",
+        "PAGO | 6125.21 | cliente 514"
+      ],
+      "destino": [
+        "ENVIADO | 6615.23 | cliente 514"
+      ]
+    },
+    "10149": {
+      "candidatos_origem": [
+        "PAGO | 3378.80 | cliente 506",
+        "CANCELADO | 3649.10 | cliente 506"
+      ],
+      "destino": [
+        "CANCELADO | 3649.10 | cliente 506"
+      ]
+    }
+  },
+  "definicao_principal_de_faturamento": "exceto_cancelados",
+  "impacto_financeiro": {
+    "todos_os_status": {
+      "faturamento_real": "296688.91",
+      "faturamento_relatorio": "308232.91",
+      "diferenca_real_menos_relatorio": "-11544.00",
+      "por_tipo": {
+        "EXCLUIDO_MAS_PRESENTE_NO_DESTINO": "-16270.76",
+        "AUSENTE_NO_DESTINO": "11173.64",
+        "DUPLICADO_NO_DESTINO": "-12166.63",
+        "VALOR_DIVERGENTE": "5719.76"
+      },
+      "erro_bruto_por_tipo": {
+        "EXCLUIDO_MAS_PRESENTE_NO_DESTINO": "16270.76",
+        "AUSENTE_NO_DESTINO": "11173.64",
+        "DUPLICADO_NO_DESTINO": "12166.63",
+        "VALOR_DIVERGENTE": "6172.86"
+      },
+      "erro_bruto_total": "45783.89",
+      "diferencas_de_centavo_toleradas": "-0.01",
+      "por_confianca": {
+        "ALTA": "-11543.99",
+        "BAIXA": "0.00"
+      }
+    },
+    "exceto_cancelados": {
+      "faturamento_real": "237962.07",
+      "faturamento_relatorio": "239613.06",
+      "diferenca_real_menos_relatorio": "-1650.99",
+      "por_tipo": {
+        "EXCLUIDO_MAS_PRESENTE_NO_DESTINO": "-8431.96",
+        "AUSENTE_NO_DESTINO": "11173.64",
+        "DUPLICADO_NO_DESTINO": "-12166.63",
+        "VALOR_DIVERGENTE": "9510.23",
+        "STATUS_DIVERGENTE": "-1736.26"
+      },
+      "erro_bruto_por_tipo": {
+        "EXCLUIDO_MAS_PRESENTE_NO_DESTINO": "8431.96",
+        "AUSENTE_NO_DESTINO": "11173.64",
+        "DUPLICADO_NO_DESTINO": "12166.63",
+        "VALOR_DIVERGENTE": "9510.23",
+        "STATUS_DIVERGENTE": "1736.26"
+      },
+      "erro_bruto_total": "43018.72",
+      "diferencas_de_centavo_toleradas": "-0.01",
+      "por_confianca": {
+        "ALTA": "-1650.98",
+        "BAIXA": "0.00"
+      }
+    },
+    "so_pagos_enviados_entregues": {
+      "faturamento_real": "189565.02",
+      "faturamento_relatorio": "179049.38",
+      "diferenca_real_menos_relatorio": "10515.64",
+      "por_tipo": {
+        "EXCLUIDO_MAS_PRESENTE_NO_DESTINO": "-8431.96",
+        "AUSENTE_NO_DESTINO": "11173.64",
+        "VALOR_DIVERGENTE": "9510.23",
+        "STATUS_DIVERGENTE": "-1736.26"
+      },
+      "erro_bruto_por_tipo": {
+        "EXCLUIDO_MAS_PRESENTE_NO_DESTINO": "8431.96",
+        "AUSENTE_NO_DESTINO": "11173.64",
+        "VALOR_DIVERGENTE": "9510.23",
+        "STATUS_DIVERGENTE": "1736.26"
+      },
+      "erro_bruto_total": "30852.09",
+      "diferencas_de_centavo_toleradas": "-0.01",
+      "por_confianca": {
+        "ALTA": "10515.65",
+        "BAIXA": "0.00"
+      }
+    }
+  },
+  "erro_bruto_por_causa_na_definicao_principal": {
+    "EVENTO_NAO_APLICADO": "11173.64",
+    "LINHAS_CONFLITANTES_PARA_O_MESMO_PEDIDO": "10254.04",
+    "EXCLUSAO_NAO_PROPAGADA": "8431.96",
+    "VALOR_NAO_INFORMADO_GRAVADO_COMO_ZERO": "5836.01",
+    "DESTINO_PAROU_EM_EVENTO_ANTERIOR": "5410.45",
+    "LINHA_GRAVADA_EM_DUPLICIDADE": "1912.59",
+    "INDETERMINADA": "0.03"
+  }
+}
