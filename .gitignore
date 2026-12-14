@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+__MACOSX/
+CASE_Engenharia_de_Dados.md
+ESTUDO.md
+APRESENTACAO.md
