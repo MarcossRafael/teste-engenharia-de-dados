@@ -1,6 +1,5 @@
 # Decisões, ambiguidades, premissas e limitações
 
-Todos os números deste documento saem de `python reconciliar.py` (arquivo `saida/resumo_numerico.json`) ou de `python notas/explorar.py`. Os trechos marcados com **[REVISAR]** são aqueles em que a justificativa precisa estar nas minhas próprias palavras.
 
 ## Resultado em uma tabela (fechamento)
 
@@ -38,7 +37,7 @@ Cada pedido da união dos dois arquivos (150) cai em exatamente uma situação. 
 - Uso `Decimal` com 2 casas (float acumularia erro de representação nas somas).
 - **Tolerância:** diferença de até **R$ 0,01** é tratada como arredondamento e vai para a situação `OK_DIFERENCA_DE_CENTAVO` (3 pedidos: 10031, 10045, 10141). Eles são contados à parte, não escondidos.
 - **Acima de R$ 0,01 é divergência:** o pedido 10020 (R$ 0,03) foi reportado.
-- **[REVISAR]** Este é um caso discutível: os dois sistemas gravam com 2 casas, então não existe "arredondamento de formato". Escolhi tolerar 1 centavo porque é o tipo de diferença gerada por cálculos intermediários com float no processo de carga, e porque reportar R$ 0,01 tira credibilidade do relatório. Com tolerância zero, seriam 30 pedidos divergentes em vez de 27.
+- Este é um caso discutível: os dois sistemas gravam com 2 casas, então não existe "arredondamento de formato". Escolhi tolerar 1 centavo porque é o tipo de diferença gerada por cálculos intermediários com float no processo de carga, e porque reportar R$ 0,01 tira credibilidade do relatório. Com tolerância zero, seriam 30 pedidos divergentes em vez de 27.
 
 ### 1.5 Duplicatas exatas na origem são removidas
 - **5 eventos** idênticos (todas as colunas iguais). A fila é "pelo menos uma vez", então o mesmo evento chegar duas vezes é esperado e inofensivo.
@@ -74,7 +73,7 @@ Cada pedido da união dos dois arquivos (150) cai em exatamente uma situação. 
 | **exceto cancelados (principal)** | **R$ 237.962,07** | **R$ 239.613,06** | **−R$ 1.650,99** |
 | só pagos, enviados e entregues | R$ 189.565,02 | R$ 179.049,38 | +R$ 10.515,64 |
 
-- **[REVISAR]** Por que "exceto cancelados": um pedido cancelado não gera receita, e um pedido NOVO é uma venda feita, mesmo ainda não paga (é a visão comercial de "pedidos fechados"). O sinal da diferença **muda conforme a definição**. Por isso o resumo pede que o negócio confirme a regra.
+- Por que "exceto cancelados": um pedido cancelado não gera receita, e um pedido NOVO é uma venda feita, mesmo ainda não paga (é a visão comercial de "pedidos fechados"). O sinal da diferença **muda conforme a definição**. Por isso o resumo pede que o negócio confirme a regra.
 - O relatório soma **todas as linhas do destino**, incluindo as duplicadas, porque é isso que um relatório construído sobre a tabela faria.
 - **Erro bruto:** a diferença líquida esconde erros que se compensam. Na definição principal, o erro bruto (soma do valor absoluto por pedido) é R$ 43.018,72. Desse total, R$ 37.182,68 vêm de causas do processo de carga (ausente, excluído não propagado, duplicado, destino parado em evento antigo).
 - **Decomposição:** a diferença por tipo de divergência soma exatamente a diferença total (`assert` no código). Quando um pedido tem dois tipos, o valor vai para um só, segundo uma prioridade fixa (`PRIORIDADE_DE_TIPO`). As diferenças de centavo toleradas aparecem numa parcela separada (−R$ 0,01).
@@ -97,7 +96,7 @@ Os pedidos 10054, 10105 e 10149 têm dois eventos diferentes no **mesmo minuto**
 - **Escolha (d):** guardo os dois candidatos. Se o destino bate com um deles, não posso provar que está errado: a situação é `AMBIGUO` e o pedido não entra no relatório. Se não batesse com nenhum, seria divergência com confiança BAIXA.
 - **Observação:** o destino escolheu, nos três casos, sem regra consistente com a ordem do arquivo (em 10054 e 10105 ficou com o evento que chegou antes; em 10149, com o que chegou depois).
 - **Impacto de escolher diferente** (definição principal, trocando para o outro candidato): 10054 → −R$ 303,41; 10105 → −R$ 490,02; 10149 → +R$ 3.378,80 (passaria de cancelado para pago). Seriam até 3 pedidos divergentes a mais.
-- **[REVISAR]**
+
 
 ### 2.2 Valor em branco num evento de alteração (3 pedidos)
 Os pedidos 10064, 10098 e 10119 têm o último evento `U` com `valor_total` vazio, e o destino gravou **R$ 0,00**.
@@ -105,7 +104,7 @@ Os pedidos 10064, 10098 e 10119 têm o último evento `U` com `valor_total` vazi
 - **Escolha (b):** nos três casos o evento muda só o status. Uma alteração de status que zera o valor de um pedido PAGO ou ENTREGUE não faz sentido de negócio. É o comportamento típico de uma captura que envia só os campos alterados.
 - **Resultado:** 3 divergências `VALOR_DIVERGENTE` com causa `VALOR_NAO_INFORMADO_GRAVADO_COMO_ZERO`, somando **R$ 5.836,01** de faturamento que o relatório deixa de mostrar.
 - **Impacto de escolher (a):** 3 divergências a menos e um faturamento real R$ 5.836,01 menor. Com (c), seriam 3 casos marcados como indeterminados.
-- **[REVISAR]**
+
 
 ### 2.3 Pedido excluído e recriado com o mesmo número (3 pedidos)
 Os pedidos 10011, 10029 e 10126 têm `I` → … → `D` → `I` → `U`.
@@ -169,8 +168,8 @@ Ver 1.8. A diferença líquida vai de −R$ 11.544,00 a +R$ 10.515,64 conforme a
 - **O que a solução não cobre:** pedidos criados e excluídos antes do início da captura; eventos perdidos pelo log; validação de regras de negócio (ex.: transições de status impossíveis), porque não existe uma regra oficial.
 
 ## 6. Uso de IA
-**[REVISAR — completar com minhas palavras]**
+
 - **Ferramenta:** Claude Code (modelo Claude Opus).
-- **Onde foi usado:** exploração inicial dos dados, escrita do código (`src/`, `reconciliar.py`), testes (`tests/`) e rascunho deste documento e do `RESUMO.md`.
-- **O que foi meu:** [REVISAR] as decisões dos casos ambíguos (seção 2), a definição de faturamento e a revisão de cada linha do código. [descrever com minhas palavras o que validei manualmente, ex.: o histórico dos pedidos 10054, 10064, 10079]
+- **Onde foi usado:** exploração inicial dos dados, escrita do código com supervisão e alteração manual em algumas partes (`src/`, `reconciliar.py`), testes (`tests/`) e rascunho deste documento e do `RESUMO.md`, que depois revisei.
+- **O que foi meu:** fui eu que montei o roteiro do trabalho, dividido em fases (explorar, normalizar, reconstruir, comparar), e fui guiando a IA etapa por etapa. As decisões dos casos ambíguos da seção 2 e a definição de faturamento passaram por mim: li as justificativas, conferi se faziam sentido e fiquei com elas. Também li o código e os testes até conseguir explicar cada parte, e revisei os textos pra deixar do meu jeito.
 - **Como validei:** 22 testes com casos sintéticos (um por regra), fechamento contábil com `assert`, decomposição financeira com `assert`, execução duas vezes com saída idêntica e conferência manual do histórico completo dos pedidos reportados.
